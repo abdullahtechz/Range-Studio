@@ -1,0 +1,12 @@
+# Range Studio is a single, self-contained static HTML page (Tailwind, fonts and
+# icons are loaded from CDNs), so there is no framework, package manager or
+# build step. Netlify publishes the repository root as-is.
+[build]
+  publish = "."
+  command = "echo 'Static site: no build step required'"
+
+# The page is not named index.html, so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/RangeStudio11.html"
+  status = 200
