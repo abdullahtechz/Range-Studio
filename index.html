@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA BOTANICA | Handcrafted Luxury Cosmetics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plum: {
+                            950: '#1D0910',
+                            900: '#2E0F1A',
+                            800: '#451627',
+                            700: '#632038',
+                        },
+                        gold: {
+                            300: '#E5C687',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A3803D',
+                        },
+                        blush: {
+                            50: '#FDF9F8',
+                            100: '#F9F1F0',
+                            200: '#F2E2E0',
+                            300: '#E8C9C5',
+                            400: '#D9A7A1',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'slow-zoom': 'slowZoom 20s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.08)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-blush-50 text-plum-950 font-sans antialiased selection:bg-plum-900 selection:text-gold-300 overflow-x-hidden w-full max-w-[100vw]">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-plum-950 text-blush-100 text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.2em] uppercase py-2 px-3 sm:px-4 text-center border-b border-gold-500/20 leading-snug">
+        Complimentary Gift Box &amp; Free Nationwide COD Above Rs. 3,500
+    </div>
+
+    <!-- 1. STICKY NAVIGATION HEADER -->
+    <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 bg-blush-50/95 backdrop-blur-md border-b border-plum-900/10 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="p-2.5 -ml-1 text-plum-900 hover:text-gold-600 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="group flex flex-col items-center lg:items-start">
+                        <span class="font-serif text-xl sm:text-3xl font-semibold tracking-[0.15em] text-plum-900 group-hover:text-plum-700 transition-colors">
+                            AURELIA
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] tracking-[0.3em] sm:tracking-[0.35em] uppercase text-gold-600 font-medium -mt-1">
+                            Botanica &bull; Atelier
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Center Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#collection" onclick="filterCategory('all')" class="text-xs uppercase tracking-[0.18em] font-medium text-plum-900 hover:text-gold-600 transition-colors py-2 border-b-2 border-transparent hover:border-gold-500">Shop All</a>
+                    <a href="#collection" onclick="filterCategory('Skincare')" class="text-xs uppercase tracking-[0.18em] font-medium text-plum-900 hover:text-gold-600 transition-colors py-2 border-b-2 border-transparent hover:border-gold-500">Skincare</a>
+                    <a href="#collection" onclick="filterCategory('Hair Care')" class="text-xs uppercase tracking-[0.18em] font-medium text-plum-900 hover:text-gold-600 transition-colors py-2 border-b-2 border-transparent hover:border-gold-500">Hair Care</a>
+                    <a href="#collection" onclick="filterCategory('Beauty')" class="text-xs uppercase tracking-[0.18em] font-medium text-plum-900 hover:text-gold-600 transition-colors py-2 border-b-2 border-transparent hover:border-gold-500">Beauty</a>
+                    <a href="#about" class="text-xs uppercase tracking-[0.18em] font-medium text-plum-900 hover:text-gold-600 transition-colors py-2 border-b-2 border-transparent hover:border-gold-500">About</a>
+                </nav>
+
+                <!-- Search Bar & Cart Actions -->
+                <div class="flex items-center space-x-1.5 sm:space-x-4">
+                    <!-- Expandable Search Input -->
+                    <div class="relative hidden sm:flex items-center">
+                        <input type="text" id="search-input" placeholder="Search botanicals..." 
+                            class="w-40 focus:w-56 transition-all duration-300 bg-blush-100/80 border border-plum-900/15 rounded-full py-1.5 pl-4 pr-9 text-xs text-plum-900 placeholder-plum-900/50 focus:outline-none focus:border-gold-500">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-plum-900/60 absolute right-3.5 pointer-events-none"></i>
+                    </div>
+
+                    <!-- Mobile Search Toggle -->
+                    <button id="mobile-search-btn" aria-label="Search" class="sm:hidden p-2.5 text-plum-900 hover:text-gold-600">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button id="cart-toggle-btn" aria-label="Open Cart" class="relative p-2.5 rounded-full bg-plum-900 text-blush-50 hover:bg-plum-800 transition-all shadow-sm group">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 group-hover:scale-105 transition-transform"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-gold-500 text-plum-950 text-[10px] font-bold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Drawer -->
+            <div id="mobile-search-bar" class="hidden pb-3 sm:hidden">
+                <div class="relative">
+                    <input type="text" id="mobile-search-input" placeholder="Search serums, oils, elixirs..." 
+                        class="w-full bg-blush-100 border border-plum-900/20 rounded-full py-2 pl-4 pr-10 text-sm text-plum-900 focus:outline-none focus:border-gold-500">
+                    <i data-lucide="search" class="w-4 h-4 text-plum-900/60 absolute right-4 top-2.5"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-blush-50 border-b border-plum-900/10 px-5 py-5 space-y-3.5 shadow-lg">
+            <a href="#collection" onclick="filterCategory('all'); toggleMobileMenu()" class="block py-1.5 text-xs uppercase tracking-[0.2em] text-plum-900 font-medium">Shop All</a>
+            <a href="#collection" onclick="filterCategory('Skincare'); toggleMobileMenu()" class="block py-1.5 text-xs uppercase tracking-[0.2em] text-plum-900 font-medium">Skincare</a>
+            <a href="#collection" onclick="filterCategory('Hair Care'); toggleMobileMenu()" class="block py-1.5 text-xs uppercase tracking-[0.2em] text-plum-900 font-medium">Hair Care</a>
+            <a href="#collection" onclick="filterCategory('Beauty'); toggleMobileMenu()" class="block py-1.5 text-xs uppercase tracking-[0.2em] text-plum-900 font-medium">Beauty</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 text-xs uppercase tracking-[0.2em] text-plum-900 font-medium">Our Atelier</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Dynamic Video Template Display) -->
+    <section class="relative w-full min-h-[82vh] sm:h-[85vh] sm:min-h-[600px] max-h-[860px] overflow-hidden bg-plum-950 flex items-center py-14 sm:py-0">
+        <!-- Dynamic Ambient Video Background with High-Resolution Editorial Fallback -->
+        <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1920&q=80" 
+               class="absolute inset-0 w-full h-full object-cover opacity-55 animate-slow-zoom">
+            <!-- Luxury Botanical Golden Serum Pour / Aesthetic Texture Video -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-cream-on-her-face-39875-large.mp4" type="video/mp4">
+        </video>
+
+        <!-- Sophisticated Plum-to-Transparent Editorial Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-plum-950/90 via-plum-950/60 to-plum-900/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-plum-950/80 via-transparent to-transparent"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl space-y-5 sm:space-y-6 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blush-100/10 backdrop-blur-md border border-gold-400/30">
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-300 font-medium">Small-Batch Botanical Formulations</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-blush-50 leading-[1.1] tracking-tight">
+                    Hand-crafted <span class="italic text-gold-300">Luxury</span> for Every Day
+                </h1>
+
+                <p class="text-blush-200/90 text-sm sm:text-lg font-light leading-relaxed max-w-xl">
+                    Cold-pressed Damask rose, 24k colloidal gold, and wild-harvested saffron infused into weightless daily rituals designed to illuminate your natural radiance.
+                </p>
+
+                <div class="pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                    <a href="#collection" class="w-full sm:w-auto justify-center px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 text-xs uppercase tracking-[0.2em] font-semibold transition-all shadow-lg shadow-plum-950/50 flex items-center gap-2 group">
+                        <span>Explore Collection</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto text-center px-7 py-3.5 sm:px-8 sm:py-4 rounded-full border border-blush-200/40 hover:border-gold-300 text-blush-50 hover:text-gold-300 text-xs uppercase tracking-[0.2em] font-medium backdrop-blur-sm transition-all">
+                        Our Craftsmanship
+                    </a>
+                </div>
+
+                <!-- Minimalist Trust Metrics -->
+                <div class="pt-6 sm:pt-8 grid grid-cols-3 gap-3 sm:gap-6 border-t border-blush-200/15 max-w-md">
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-gold-300">100%</p>
+                        <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-blush-200/75">Cold-Pressed</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-gold-300">Cruelty</p>
+                        <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-blush-200/75">Free &amp; Vegan</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-gold-300">4.9 ★</p>
+                        <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-blush-200/75">2,400+ Reviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CURATED CATEGORIES GRID (Circular Badges) -->
+    <section class="py-12 sm:py-24 bg-blush-100/70 border-b border-plum-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+                <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Apothecary Rituals</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-plum-900 mt-1.5 sm:mt-2">Curated Categories</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-8 justify-items-center">
+                <!-- Category 1 -->
+                <button onclick="filterCategory('Skincare')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 sm:p-1.5 border border-gold-500/40 group-hover:border-gold-500 transition-all duration-500 shadow-md group-hover:shadow-xl bg-blush-50">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" 
+                                 onerror="this.src='https://placehold.co/400x400/2E0F1A/E5C687?text=Serums'"
+                                 alt="Elixir Serums" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-plum-900 mt-3 sm:mt-4 group-hover:text-gold-600 transition-colors">Elixir Serums</h3>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-plum-900/60 mt-0.5">Radiance &amp; Repair</span>
+                </button>
+
+                <!-- Category 2 -->
+                <button onclick="filterCategory('Skincare')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 sm:p-1.5 border border-gold-500/40 group-hover:border-gold-500 transition-all duration-500 shadow-md group-hover:shadow-xl bg-blush-50">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" 
+                                 onerror="this.src='https://placehold.co/400x400/2E0F1A/E5C687?text=Face+Wash'"
+                                 alt="Velvet Face Wash" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-plum-900 mt-3 sm:mt-4 group-hover:text-gold-600 transition-colors">Face Wash</h3>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-plum-900/60 mt-0.5">Gentle Cleansers</span>
+                </button>
+
+                <!-- Category 3 -->
+                <button onclick="filterCategory('Hair Care')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 sm:p-1.5 border border-gold-500/40 group-hover:border-gold-500 transition-all duration-500 shadow-md group-hover:shadow-xl bg-blush-50">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" 
+                                 onerror="this.src='https://placehold.co/400x400/2E0F1A/E5C687?text=Botanical+Care'"
+                                 alt="Botanical Care" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-plum-900 mt-3 sm:mt-4 group-hover:text-gold-600 transition-colors">Botanical Care</h3>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-plum-900/60 mt-0.5">Herbal Infusions</span>
+                </button>
+
+                <!-- Category 4 -->
+                <button onclick="filterCategory('Beauty')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 sm:p-1.5 border border-gold-500/40 group-hover:border-gold-500 transition-all duration-500 shadow-md group-hover:shadow-xl bg-blush-50">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" 
+                                 onerror="this.src='https://placehold.co/400x400/2E0F1A/E5C687?text=Lip+Cheek'"
+                                 alt="Rose Tints" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-plum-900 mt-3 sm:mt-4 group-hover:text-gold-600 transition-colors">Velvet Tints</h3>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-plum-900/60 mt-0.5">Lip &amp; Cheek Silk</span>
+                </button>
+
+                <!-- Category 5 -->
+                <button onclick="filterCategory('all')" class="col-span-2 sm:col-span-1 group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 sm:p-1.5 border border-gold-500/40 group-hover:border-gold-500 transition-all duration-500 shadow-md group-hover:shadow-xl bg-blush-50">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=400&q=80" 
+                                 onerror="this.src='https://placehold.co/400x400/2E0F1A/E5C687?text=Gift+Sets'"
+                                 alt="Curated Coffrets" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl text-plum-900 mt-3 sm:mt-4 group-hover:text-gold-600 transition-colors">Gift Coffrets</h3>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-plum-900/60 mt-0.5">Luxury Bundles</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TOP SELLING COLLECTION SHOWCASE -->
+    <section id="collection" class="py-14 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-5">
+            <div>
+                <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Most Coveted Formulations</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-plum-900 mt-1.5 sm:mt-2">Top Selling Collection</h2>
+            </div>
+
+            <!-- Category Filter Pills (Mobile Horizontal Scrollable) -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar" id="category-filters">
+                <button data-cat="all" onclick="filterCategory('all')" class="filter-pill active flex-shrink-0 px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-widest font-medium transition-all bg-plum-900 text-blush-50">
+                    All Creations
+                </button>
+                <button data-cat="Skincare" onclick="filterCategory('Skincare')" class="filter-pill flex-shrink-0 px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-widest font-medium transition-all bg-blush-200/70 text-plum-900 hover:bg-blush-300">
+                    Skincare
+                </button>
+                <button data-cat="Hair Care" onclick="filterCategory('Hair Care')" class="filter-pill flex-shrink-0 px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-widest font-medium transition-all bg-blush-200/70 text-plum-900 hover:bg-blush-300">
+                    Hair Care
+                </button>
+                <button data-cat="Beauty" onclick="filterCategory('Beauty')" class="filter-pill flex-shrink-0 px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs uppercase tracking-widest font-medium transition-all bg-blush-200/70 text-plum-900 hover:bg-blush-300">
+                    Beauty
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid Container -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Products injected here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-blush-100 rounded-3xl border border-plum-900/10">
+            <i data-lucide="sparkles" class="w-10 h-10 text-gold-500 mx-auto mb-3"></i>
+            <h3 class="font-serif text-2xl text-plum-900">No formulations matched your search</h3>
+            <p class="text-sm text-plum-900/70 mt-1 mb-5">Try exploring our signature Rose Elixir or Saffron Night Oil.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-plum-900 text-blush-50 text-xs uppercase tracking-widest">
+                View All Products
+            </button>
+        </div>
+    </section>
+
+    <!-- Editorial Brand Story / Craftsmanship Section -->
+    <section id="about" class="py-20 bg-blush-200/40 border-y border-plum-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-gold-500/30">
+                        <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x1000/2E0F1A/E5C687?text=Handcrafted+Atelier'"
+                             alt="Artisanal Botanical Extraction" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Floating Editorial Card -->
+                    <div class="hidden sm:block absolute -bottom-6 -right-6 bg-plum-950 text-blush-50 p-6 rounded-2xl shadow-xl max-w-xs border border-gold-500/30">
+                        <p class="font-serif italic text-xl text-gold-300">"True luxury cannot be rushed; every bottle is steeped for 28 lunar days."</p>
+                        <p class="text-[11px] uppercase tracking-widest text-blush-300 mt-3">— Master Formulator, Aurelia Atelier</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">The Atelier Philosophy</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-plum-900 leading-tight">
+                        Where Ancient Botanicals Meet Modern Minimalism
+                    </h2>
+                    <p class="text-plum-900/80 leading-relaxed font-light">
+                        Born from a reverence for slow, intentional beauty, Aurelia Botanica crafts small-batch skincare and cosmetics free from synthetic fillers, silicones, and parabens. Every jar is hand-poured in recyclable violet-tinted glass to preserve the bio-active potency of delicate floral extracts.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-2xl bg-blush-50 border border-plum-900/10">
+                            <i data-lucide="flower-2" class="w-6 h-6 text-gold-600 mb-3"></i>
+                            <h4 class="font-serif text-xl text-plum-900">Single-Origin Actives</h4>
+                            <p class="text-xs text-plum-900/70 mt-1 leading-relaxed">Ethically harvested saffron strands, cold-pressed rosehip, and organic argan.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-blush-50 border border-plum-900/10">
+                            <i data-lucide="award" class="w-6 h-6 text-gold-600 mb-3"></i>
+                            <h4 class="font-serif text-xl text-plum-900">Dermatologist Tested</h4>
+                            <p class="text-xs text-plum-900/70 mt-1 leading-relaxed">pH-balanced, non-comedogenic formulations tailored for sensitive skin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NATIONWIDE CASH ON DELIVERY PROMO BANNER -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-plum-950 via-plum-900 to-plum-800 text-blush-50 p-8 sm:p-14 relative overflow-hidden shadow-2xl border border-gold-500/30">
+            <!-- Subtle Decorative Gold Glow -->
+            <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-blush-400/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs uppercase tracking-[0.2em]">
+                        <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+                        <span>Seamless Doorstep Delivery</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-blush-50 leading-tight">
+                        Nationwide <span class="italic text-gold-300">Cash on Delivery</span> & Free Express Shipping
+                    </h2>
+                    <p class="text-blush-200/85 text-sm sm:text-base font-light max-w-xl">
+                        Experience effortless luxury shopping. Pay securely in cash upon receiving your hand-wrapped parcel anywhere across the country, or enjoy instant checkout via Raast, JazzCash, EasyPaisa & Cards.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-plum-950/60 backdrop-blur-md border border-gold-500/25 p-5 rounded-2xl">
+                        <i data-lucide="banknote" class="w-7 h-7 text-gold-400 mb-2"></i>
+                        <h3 class="font-serif text-xl text-blush-50">Pay at Doorstep</h3>
+                        <p class="text-xs text-blush-200/75 mt-1">Zero advance payment required. Inspect your sealed luxury box on arrival.</p>
+                    </div>
+                    <div class="bg-plum-950/60 backdrop-blur-md border border-gold-500/25 p-5 rounded-2xl">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-gold-400 mb-2"></i>
+                        <h3 class="font-serif text-xl text-blush-50">14-Day Glow Guarantee</h3>
+                        <p class="text-xs text-blush-200/75 mt-1">Complimentary exchanges & priority concierge support on every order.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. COMPREHENSIVE LUXURY FOOTER -->
+    <footer class="bg-plum-950 text-blush-200 pt-20 pb-10 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-blush-200/10">
+                
+                <!-- Brand & Newsletter (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="font-serif text-3xl font-semibold tracking-[0.18em] text-blush-50">AURELIA</span>
+                        <p class="text-[10px] tracking-[0.35em] uppercase text-gold-400 mt-0.5">Botanica &bull; Atelier</p>
+                    </div>
+                    <p class="text-sm text-blush-200/75 font-light leading-relaxed max-w-md">
+                        Join our private inner circle for early access to limited harvest formulations, seasonal beauty rituals, and an instant 15% privilege on your first order.
+                    </p>
+
+                    <!-- Newsletter Signup Form -->
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md">
+                        <input type="email" id="newsletter-email" required placeholder="Enter your email address" 
+                            class="flex-1 bg-plum-900/80 border border-gold-500/30 rounded-full px-5 py-3 text-sm text-blush-50 placeholder-blush-300/50 focus:outline-none focus:border-gold-400">
+                        <button type="submit" class="px-7 py-3 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 text-xs uppercase tracking-[0.2em] font-semibold transition-all whitespace-nowrap">
+                            Join Atelier
+                        </button>
+                    </form>
+                    <p id="newsletter-feedback" class="text-xs text-gold-300 hidden"></p>
+                </div>
+
+                <!-- Navigation Columns (4 cols) -->
+                <div class="lg:col-span-4 grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-serif text-lg text-blush-50 mb-4">Collections</h4>
+                        <ul class="space-y-2.5 text-xs tracking-wider text-blush-200/75">
+                            <li><a href="#collection" onclick="filterCategory('Skincare')" class="hover:text-gold-300 transition-colors">24K Gold Serums</a></li>
+                            <li><a href="#collection" onclick="filterCategory('Skincare')" class="hover:text-gold-300 transition-colors">Damask Rose Cleansers</a></li>
+                            <li><a href="#collection" onclick="filterCategory('Hair Care')" class="hover:text-gold-300 transition-colors">Botanical Hair Elixirs</a></li>
+                            <li><a href="#collection" onclick="filterCategory('Beauty')" class="hover:text-gold-300 transition-colors">Velvet Lip & Cheek Tints</a></li>
+                            <li><a href="#collection" onclick="filterCategory('all')" class="hover:text-gold-300 transition-colors">Bridal & Gift Coffrets</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg text-blush-50 mb-4">Client Care</h4>
+                        <ul class="space-y-2.5 text-xs tracking-wider text-blush-200/75">
+                            <li><a href="#about" class="hover:text-gold-300 transition-colors">Our Ingredients</a></li>
+                            <li><a href="javascript:void(0)" onclick="showToast('Nationwide COD orders dispatch within 24 hours.')" class="hover:text-gold-300 transition-colors">Track Your Parcel</a></li>
+                            <li><a href="javascript:void(0)" onclick="showToast('Enjoy 14-day hassle-free exchanges on all orders.')" class="hover:text-gold-300 transition-colors">Shipping &amp; Returns</a></li>
+                            <li><a href="#collection" class="hover:text-gold-300 transition-colors">Bestselling Rituals</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social & Contact (3 cols) -->
+                <div class="lg:col-span-3 space-y-5">
+                    <h4 class="font-serif text-lg text-blush-50">Follow Our Rituals</h4>
+                    <div class="flex items-center gap-3">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="w-11 h-11 rounded-full border border-gold-500/30 flex items-center justify-center text-blush-100 hover:bg-gold-500 hover:text-plum-950 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <!-- TikTok (Custom Clean SVG) -->
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                           class="w-11 h-11 rounded-full border border-gold-500/30 flex items-center justify-center text-blush-100 hover:bg-gold-500 hover:text-plum-950 transition-all">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
+                    <p class="text-xs text-blush-200/70 leading-relaxed">
+                        Concierge Desk: Mon–Sat, 10am – 8pm<br>
+                        <span class="text-gold-300">concierge@aureliabotanica.com</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Bar: Copyright & Payment Badges -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <p class="text-xs text-blush-200/60">
+                    &copy; 2026 Aurelia Botanica Atelier. All rights reserved. Handcrafted with care.
+                </p>
+
+                <!-- Payment Badges -->
+                <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+                    <span class="px-2.5 py-1 rounded-md bg-plum-900 border border-gold-500/30 text-[10px] sm:text-[11px] font-medium tracking-wider text-gold-300">
+                        CASH ON DELIVERY
+                    </span>
+                    <span class="px-2.5 py-1 rounded-md bg-plum-900 border border-blush-200/15 text-[10px] sm:text-[11px] font-semibold tracking-wider text-blush-100">
+                        VISA
+                    </span>
+                    <span class="px-2.5 py-1 rounded-md bg-plum-900 border border-blush-200/15 text-[10px] sm:text-[11px] font-semibold tracking-wider text-blush-100">
+                        MASTERCARD
+                    </span>
+                    <span class="px-2.5 py-1 rounded-md bg-plum-900 border border-blush-200/15 text-[10px] sm:text-[11px] font-semibold tracking-wider text-blush-100">
+                        RAAST / JAZZCASH
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT CART DRAWER & CHECKOUT -->
+    <div id="cart-overlay" class="fixed inset-0 bg-plum-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:max-w-md bg-blush-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-plum-900/15">
+        <!-- Drawer Header -->
+        <div class="px-4 sm:px-6 py-4 sm:py-5 bg-plum-950 text-blush-50 flex items-center justify-between border-b border-gold-500/20">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-400"></i>
+                <h3 class="font-serif text-xl sm:text-2xl tracking-wide">Your Atelier Bag</h3>
+            </div>
+            <button id="close-cart-btn" aria-label="Close Cart" class="p-2 rounded-full hover:bg-plum-800 text-blush-200 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-4 sm:px-6 py-2.5 sm:py-3 bg-blush-200/60 border-b border-plum-900/10">
+            <p id="shipping-progress-text" class="text-[11px] sm:text-xs text-plum-900 font-medium text-center mb-1.5">
+                Add Rs. 3,500 more for Complimentary Express Delivery
+            </p>
+            <div class="w-full h-1.5 bg-blush-300 rounded-full overflow-hidden">
+                <div id="shipping-progress-bar" class="h-full bg-gold-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <!-- Dynamically rendered cart items -->
+        </div>
+
+        <!-- Checkout Section -->
+        <div id="cart-footer" class="p-4 sm:p-6 bg-blush-100 border-t border-plum-900/10 space-y-3 sm:space-y-4 hidden">
+            <div class="space-y-1 text-xs sm:text-sm">
+                <div class="flex justify-between text-plum-900/75">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-plum-900/75">
+                    <span>Nationwide Shipping</span>
+                    <span id="cart-shipping" class="text-gold-600 font-medium">Free</span>
+                </div>
+                <div class="flex justify-between font-serif text-lg sm:text-xl text-plum-950 pt-1.5 border-t border-plum-900/10">
+                    <span>Total (COD / Card)</span>
+                    <span id="cart-total">Rs. 0</span>
+                </div>
+            </div>
+
+            <!-- Quick COD Checkout Form -->
+            <form id="cod-checkout-form" class="space-y-2 pt-1">
+                <input type="text" id="cust-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-plum-900/15 text-xs focus:outline-none focus:border-gold-500">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="tel" id="cust-phone" required placeholder="Phone (03XX-XXXXXXX)" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-plum-900/15 text-xs focus:outline-none focus:border-gold-500">
+                    <input type="text" id="cust-city" required placeholder="City (e.g. Lahore)" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-plum-900/15 text-xs focus:outline-none focus:border-gold-500">
+                </div>
+                <input type="text" id="cust-address" required placeholder="Complete Delivery Address" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-plum-900/15 text-xs focus:outline-none focus:border-gold-500">
+                
+                <button type="submit" id="place-order-btn" class="w-full py-3.5 rounded-full bg-plum-900 hover:bg-plum-800 text-gold-300 text-xs uppercase tracking-[0.18em] font-semibold transition-all shadow-lg flex items-center justify-center gap-2">
+                    <span>Confirm Cash on Delivery</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-50 bg-plum-950 text-blush-50 border border-gold-500/40 px-5 py-3.5 rounded-full shadow-2xl flex items-center justify-center gap-2.5 transition-all duration-300 opacity-0 translate-y-6 pointer-events-none">
+        <i data-lucide="sparkles" class="w-4 h-4 text-gold-400 flex-shrink-0"></i>
+        <span id="toast-message" class="text-xs tracking-wide font-medium text-center">Added to your bag</span>
+    </div>
+
+    <!-- STOREFRONT CONTROLLER SCRIPT -->
+    <script>
+        /**
+         * STOREFRONT CATALOG & ORDER SERVICE
+         */
+        const StoreService = {
+            products: [
+                {
+                    id: 'aur-01',
+                    name: '24K Saffron & Damask Rose Elixir',
+                    subtitle: 'Illuminating Cellular Facial Oil',
+                    category: 'Skincare',
+                    price: 3850,
+                    volume: '30 ml',
+                    badge: 'Bestseller',
+                    rating: 4.9,
+                    reviews: 412,
+                    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-02',
+                    name: 'Velvet Hibiscus & Honey Cleanser',
+                    subtitle: 'pH-Balanced Botanical Face Wash',
+                    category: 'Skincare',
+                    price: 2250,
+                    volume: '120 ml',
+                    badge: 'Small Batch',
+                    rating: 4.8,
+                    reviews: 289,
+                    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-03',
+                    name: 'Cold-Pressed Argan & Rosemary Nectar',
+                    subtitle: 'Follicle Strengthening Hair Elixir',
+                    category: 'Hair Care',
+                    price: 2950,
+                    volume: '100 ml',
+                    badge: 'Award Winner',
+                    rating: 4.9,
+                    reviews: 356,
+                    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-04',
+                    name: 'Crushed Mulberry & Shea Silk Tint',
+                    subtitle: 'Buildable Lip & Cheek Satin Stain',
+                    category: 'Beauty',
+                    price: 1950,
+                    volume: '15 g',
+                    badge: 'Limited Harvest',
+                    rating: 4.9,
+                    reviews: 518,
+                    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-05',
+                    name: 'Midnight Plum Peptide Night Soufflé',
+                    subtitle: 'Deep Barrier Renewal Cream',
+                    category: 'Skincare',
+                    price: 4200,
+                    volume: '50 ml',
+                    badge: 'New Release',
+                    rating: 5.0,
+                    reviews: 124,
+                    image: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-06',
+                    name: 'Silk Peptide & Keratin Hair Masque',
+                    subtitle: 'Intensive Gloss & Frizz Repair',
+                    category: 'Hair Care',
+                    price: 3100,
+                    volume: '200 g',
+                    badge: 'Top Rated',
+                    rating: 4.8,
+                    reviews: 198,
+                    image: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-07',
+                    name: 'Golden Pearl Luminous Skin Veil',
+                    subtitle: 'Botanical Dewy Primer & Highlighter',
+                    category: 'Beauty',
+                    price: 2750,
+                    volume: '30 ml',
+                    badge: 'Editorial Pick',
+                    rating: 4.9,
+                    reviews: 274,
+                    image: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=700&q=80'
+                },
+                {
+                    id: 'aur-08',
+                    name: 'The Royal Rose Ritual Coffret',
+                    subtitle: '3-Piece Hand-Wrapped Luxury Gift Set',
+                    category: 'Skincare',
+                    price: 6800,
+                    volume: 'Full Set',
+                    badge: 'Free Gift Box',
+                    rating: 5.0,
+                    reviews: 310,
+                    image: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=700&q=80'
+                }
+            ],
+            orders: [],
+
+            async fetchProducts({ category = 'all', search = '' } = {}) {
+                return new Promise((resolve) => {
+                    let filtered = [...this.products];
+                    if (category && category !== 'all') {
+                        filtered = filtered.filter(p => p.category.toLowerCase() === category.toLowerCase());
+                    }
+                    if (search.trim() !== '') {
+                        const q = search.toLowerCase();
+                        filtered = filtered.filter(p => 
+                            p.name.toLowerCase().includes(q) || 
+                            p.subtitle.toLowerCase().includes(q) ||
+                            p.category.toLowerCase().includes(q)
+                        );
+                    }
+                    resolve({ success: true, data: filtered });
+                });
+            },
+
+            async createOrder(orderPayload) {
+                return new Promise((resolve) => {
+                    const orderNumber = 'AUR-' + Math.floor(100000 + Math.random() * 900000);
+                    const newOrder = {
+                        orderNumber,
+                        ...orderPayload,
+                        paymentMethod: 'Cash on Delivery (COD)',
+                        status: 'Confirmed - Hand-Wrapping in Atelier',
+                        timestamp: new Date().toISOString()
+                    };
+                    this.orders.unshift(newOrder);
+                    resolve({ success: true, order: newOrder });
+                });
+            }
+        };
+
+        // Application State
+        let state = {
+            currentCategory: 'all',
+            searchQuery: '',
+            cart: JSON.parse(localStorage.getItem('aurelia_cart')) || []
+        };
+
+        const FREE_SHIPPING_THRESHOLD = 3500;
+        const STANDARD_SHIPPING = 250;
+
+        // Format Currency
+        const formatPrice = (amount) => `Rs. ${amount.toLocaleString()}`;
+
+        // Render Products
+        async function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            const response = await StoreService.fetchProducts({
+                category: state.currentCategory,
+                search: state.searchQuery
+            });
+
+            if (response.data.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = response.data.map(product => `
+                <article class="group bg-blush-50 rounded-3xl overflow-hidden border border-plum-900/10 hover:border-gold-500/50 transition-all duration-500 shadow-sm hover:shadow-xl flex flex-col">
+                    <!-- Image Wrapper with Hover Zoom & Quick Add -->
+                    <div class="relative aspect-[4/5] overflow-hidden bg-blush-200/50">
+                        <img src="${product.image}" 
+                             onerror="this.src='https://placehold.co/600x750/2E0F1A/E5C687?text=${encodeURIComponent(product.name)}'"
+                             alt="${product.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Editorial Badge -->
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-plum-950/85 backdrop-blur-md text-gold-300 text-[10px] uppercase tracking-[0.18em] font-medium border border-gold-500/30">
+                            ${product.badge}
+                        </span>
+
+                        <!-- Volume Pill -->
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-blush-50/90 text-plum-900 text-[10px] font-medium">
+                            ${product.volume}
+                        </span>
+
+                        <!-- Hover Direct CTA Overlay (Desktop) -->
+                        <div class="hidden sm:block absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <button onclick="addToCart('${product.id}')" 
+                                class="w-full py-3 rounded-full bg-plum-950/95 hover:bg-gold-500 text-blush-50 hover:text-plum-950 text-xs uppercase tracking-[0.18em] font-semibold backdrop-blur-md transition-colors shadow-lg flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Quick Add &bull; ${formatPrice(product.price)}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] text-plum-900/60 uppercase tracking-wider mb-1">
+                                <span>${product.category}</span>
+                                <span class="flex items-center gap-1 text-gold-600 font-semibold">
+                                    ★ ${product.rating} <span class="text-plum-900/40 font-normal">(${product.reviews})</span>
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-xl text-plum-950 leading-snug group-hover:text-plum-700 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-plum-900/65 mt-1 font-light">
+                                ${product.subtitle}
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-plum-900/10 flex items-center justify-between gap-2">
+                            <span class="font-serif text-lg sm:text-xl font-semibold text-plum-900">
+                                ${formatPrice(product.price)}
+                            </span>
+                            <button onclick="addToCart('${product.id}')" 
+                                class="px-4 py-2.5 rounded-full bg-plum-900 sm:bg-blush-200/80 hover:bg-plum-900 text-blush-50 sm:text-plum-900 hover:text-blush-50 text-[11px] uppercase tracking-widest font-semibold transition-colors">
+                                Add to Bag
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Category Filter Handler
+        function filterCategory(category) {
+            state.currentCategory = category;
+            
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                if (pill.dataset.cat.toLowerCase() === category.toLowerCase()) {
+                    pill.classList.remove('bg-blush-200/70', 'text-plum-900');
+                    pill.classList.add('bg-plum-900', 'text-blush-50');
+                } else {
+                    pill.classList.add('bg-blush-200/70', 'text-plum-900');
+                    pill.classList.remove('bg-plum-900', 'text-blush-50');
+                }
+            });
+
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.currentCategory = 'all';
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            filterCategory('all');
+        }
+
+        // Cart Management
+        function saveCart() {
+            localStorage.setItem('aurelia_cart', JSON.stringify(state.cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = StoreService.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = state.cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                state.cart.push({ ...product, qty: 1 });
+            }
+
+            saveCart();
+            showToast(`Added "${product.name}" to your bag`);
+            openCartDrawer();
+        }
+
+        function updateQuantity(productId, delta) {
+            const itemIndex = state.cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            state.cart[itemIndex].qty += delta;
+            if (state.cart[itemIndex].qty <= 0) {
+                state.cart.splice(itemIndex, 1);
+            }
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingEl = document.getElementById('cart-shipping');
+            const totalEl = document.getElementById('cart-total');
+            const progressText = document.getElementById('shipping-progress-text');
+            const progressBar = document.getElementById('shipping-progress-bar');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+
+            // Update Shipping Progress
+            const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            progressBar.style.width = `${progressPct}%`;
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                progressText.innerHTML = `<span class="text-gold-600 font-semibold">Unlocked!</span> Complimentary Express Shipping & Gift Wrap`;
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                progressText.textContent = `Add ${formatPrice(remaining)} more for Free Nationwide Express Delivery`;
+            }
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-blush-200/70 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-7 h-7 text-plum-900/50"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl text-plum-900">Your Atelier Bag is Empty</h4>
+                        <p class="text-xs text-plum-900/65 mt-1 max-w-xs leading-relaxed">
+                            Explore our cold-pressed botanical serums and handcrafted beauty rituals.
+                        </p>
+                        <button onclick="closeCartDrawer()" class="mt-6 px-6 py-2.5 rounded-full bg-plum-900 text-blush-50 text-xs uppercase tracking-widest">
+                            Discover Formulations
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+            const grandTotal = subtotal + shippingCost;
+
+            subtotalEl.textContent = formatPrice(subtotal);
+            shippingEl.textContent = shippingCost === 0 ? 'Complimentary' : formatPrice(shippingCost);
+            totalEl.textContent = formatPrice(grandTotal);
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex gap-4 p-3.5 rounded-2xl bg-blush-100/80 border border-plum-900/10">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl flex-shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-lg text-plum-950 leading-tight">${item.name}</h4>
+                                <button onclick="updateQuantity('${item.id}', -${item.qty})" aria-label="Remove" class="text-plum-900/40 hover:text-plum-900">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <span class="text-[11px] text-plum-900/60">${item.volume}</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="inline-flex items-center border border-plum-900/20 rounded-full bg-blush-50">
+                                <button onclick="updateQuantity('${item.id}', -1)" class="px-2.5 py-1 text-xs text-plum-900 hover:text-gold-600">-</button>
+                                <span class="px-2 text-xs font-semibold text-plum-950">${item.qty}</span>
+                                <button onclick="updateQuantity('${item.id}', 1)" class="px-2.5 py-1 text-xs text-plum-900 hover:text-gold-600">+</button>
+                            </div>
+                            <span class="font-serif text-base font-semibold text-plum-900">${formatPrice(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Slide-out Drawer Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function openCartDrawer() {
+            cartOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                cartDrawer.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeCartDrawer() {
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        document.getElementById('cart-toggle-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        cartOverlay.addEventListener('click', closeCartDrawer);
+
+        // Mobile Menu & Search Controls
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        document.getElementById('mobile-search-btn').addEventListener('click', () => {
+            document.getElementById('mobile-search-bar').classList.toggle('hidden');
+        });
+
+        // Live Search Listeners
+        const handleSearch = (e) => {
+            state.searchQuery = e.target.value;
+            renderProducts();
+        };
+        document.getElementById('search-input').addEventListener('input', handleSearch);
+        document.getElementById('mobile-search-input').addEventListener('input', handleSearch);
+
+        // COD Order Submission Handler
+        document.getElementById('cod-checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (state.cart.length === 0) return;
+
+            const btn = document.getElementById('place-order-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<span>Confirming with Atelier...</span>`;
+
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+
+            const payload = {
+                customer: {
+                    name: document.getElementById('cust-name').value,
+                    phone: document.getElementById('cust-phone').value,
+                    city: document.getElementById('cust-city').value,
+                    address: document.getElementById('cust-address').value,
+                },
+                items: state.cart.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price })),
+                totalAmount: subtotal + shipping
+            };
+
+            const res = await BackendAPI.createOrder(payload);
+            if (res.success) {
+                state.cart = [];
+                saveCart();
+                e.target.reset();
+                closeCartDrawer();
+                showToast(`Order ${res.order.orderNumber} Confirmed! Dispatched via COD.`);
+            }
+
+            btn.disabled = false;
+            const res = await StoreService.createOrder(payload);
+            if (res.success) {
+                state.cart = [];
+                saveCart();
+                e.target.reset();
+                closeCartDrawer();
+                showToast(`Order ${res.order.orderNumber} Confirmed! Dispatched via COD.`);
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = `<span>Confirm Cash on Delivery</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        });
+
+        // Newsletter Signup Handler
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const feedback = document.getElementById('newsletter-feedback');
+            feedback.textContent = `Welcome to the Atelier, ${emailInput.value}. Use code AURELIA15 at checkout.`;
+            feedback.classList.remove('hidden');
+            emailInput.value = '';
+            showToast('Welcome to Aurelia Botanica Private Circle');
+        });
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 3500);
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
